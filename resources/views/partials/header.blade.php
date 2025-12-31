@@ -8,10 +8,10 @@
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
-                        <a href={{route('index')}} class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Accueil</a>
-                        <a href={{ route('books') }} class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Recherche</a>
-                        <a href={{route('about')}} class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">A propos</a>
-                        <a href={{ route('contact') }} class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                        <x-nav.nav-link href="{{ route('index') }}" :isPage="request()->is('/')">Accueil</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('book.index') }}" :isPage="request()->is('book')">Books</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('about') }}" :isPage="request()->is('about')">A propos</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('contact') }}" :isPage="request()->is('contact')">Contact</x-nav.nav-link>
                     </div>
                 </div>
             </div>

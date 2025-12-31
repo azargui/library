@@ -9,8 +9,8 @@
             <div>
                 <h4 class="text-lg font-semibold text-gray-800">Important Link</h4>
                 <ul class="mt-2 space-y-2">
-                    <li><a href="{{route('books')}}" class="text-gray-500 hover:text-gray-900">Recherche</a></li>
-                    <li><a href={{ route('about') }} class="text-gray-500 hover:text-gray-900">A propos</a></li>
+                    <li><a href="{{route('book.index')}}" class="text-gray-500 hover:text-gray-900">Books</a></li>
+                    <li><a href={{route('about') }} class="text-gray-500 hover:text-gray-900">A propos</a></li>
                     <li><a href={{route('contact')}} class="text-gray-500 hover:text-gray-900">Contact</a></li>
                 </ul>
             </div>

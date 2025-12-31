@@ -15,10 +15,16 @@ return new class extends Migration
             $table->id();
             $table->string('designation')->unique()->require();
             $table->text('description');
-            $table->string('type')->default('Text');
-            $table->string('langue');
+            $table->string('type')->default('Texte');
+            $table->string('langue')->default('Francais');
+            $table->string('editeur')->default('Anonyme');
+            $table->string('categorie')->default('Nouveau');
+            $table->double('prix')->default('0');
+            $table->string('auteur')->default('Anonyme');
+            $table->string('cover')->default('no_cover.jpg');
             $table->timestamps();
         });
+
     }
 
     /**
