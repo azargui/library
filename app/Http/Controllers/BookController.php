@@ -7,6 +7,7 @@ use App\Models\Book;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Log;
 
 class BookController extends Controller
 {
@@ -58,7 +59,7 @@ class BookController extends Controller
         }
 
         $book->save();
-
+        Log::info('book created with id '.$book->id. '. for ip '.$request->ip().'.');
         return redirect('book')->with('success', 'created item successfuly');
     }
 
@@ -113,11 +114,13 @@ class BookController extends Controller
             }
 
         }
-        $bookUpdated = $book->update($validatedData);
+        $bookUpdated = $book->save();
+
         if ($bookUpdated) {
+            Log::info('book updated with id '.$book->id. '. for ip '.$request->ip().'.');
             return redirect('book/'.$book->id)->with('success', 'updated item successfuly');
         }
-
+        Log::error('book not updated with id '.$book->id. '. for ip '.$request->ip().'.');
         return redirect( url()->previous())->withInput()->with('error', 'book not updated');
     }
 
@@ -133,6 +136,7 @@ class BookController extends Controller
         }
 
         $book->delete();
+        Log::info('book deleted with id '.$book->id.'.');
         return redirect('book')->with('success', 'Deleted item succussfuly');
     }
 }
