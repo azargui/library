@@ -114,7 +114,7 @@ class BookController extends Controller
             }
 
         }
-        $bookUpdated = $book->save();
+        $bookUpdated = $book->update($validatedData);
 
         if ($bookUpdated) {
             Log::info('book updated with id '.$book->id. '. for ip '.$request->ip().'.');
@@ -139,4 +139,20 @@ class BookController extends Controller
         Log::info('book deleted with id '.$book->id.'.');
         return redirect('book')->with('success', 'Deleted item succussfuly');
     }
+    function search(Request $request){
+        $categories = \App\Models\Categorie::all();
+        $types = \App\Models\Type::all();
+        $tags = \App\Models\tag::all();
+
+        $allowdSorts = ['prix', 'create_at', 'designation'];
+        $sortBy = $request->get('sort_by', 'created_at');
+        if (!in_array($sortBy,$allowdSorts)){
+            $sortBy = 'created_at';
+        }
+
+        $books = Book::orderBy($sortBy)->paginate(10);
+
+        return view('book.search_', compact(['books', 'categories', 'types', 'tags']));
+    }
 }
+

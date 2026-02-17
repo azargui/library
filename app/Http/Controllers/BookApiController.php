@@ -104,7 +104,7 @@ class BookApiController extends Controller
             $request->file('cover')->storeAs('covers', $fileName,'public');
             $book->cover = $fileName;
         }
-
+        $book->save();
         Log::info('Book updated with id '.$book->id. '. for ip '.$request->ip().' by API.');
         return response()->json($book);
     }
