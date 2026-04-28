@@ -8,21 +8,25 @@
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
-                        <x-nav.nav-link href="{{ route('index') }}" :isPage="request()->is('/')">Accueil</x-nav.nav-link>
-                        <x-nav.nav-link href="{{ route('book.index') }}" :isPage="request()->is('book')">Books</x-nav.nav-link>
-                        <x-nav.nav-link href="{{ route('about') }}" :isPage="request()->is('about')">A propos</x-nav.nav-link>
-                        <x-nav.nav-link href="{{ route('book.search') }}" :isPage="request()->is('search')">search</x-nav.nav-link>
-                        <x-nav.nav-link href="{{ route('contact') }}" :isPage="request()->is('contact')">Contact</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('index') }}" :isPage="request()->is('/')">{{ __('nav.home') }}</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('book.index') }}" :isPage="request()->is('book')">{{ __('nav.books') }}</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('about') }}" :isPage="request()->is('about')">{{ __('nav.about') }}</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('book.search') }}" :isPage="request()->is('search')">{{ __('nav.search') }}</x-nav.nav-link>
+                        <x-nav.nav-link href="{{ route('contact') }}" :isPage="request()->is('contact')">{{ __('nav.contact') }}</x-nav.nav-link>
                     </div>
                 </div>
+            </div>
+            <div>
+                <a href="{{ route('switchLanguage', 'en') }}">{{ __('nav.english') }}</a>
+                <a href="{{ route('switchLanguage', 'fr') }}">{{ __('nav.french') }}</a>
             </div>
             <div class="hidden md:block">
                 @auth
                     @include('layouts.navigation')
                 @else
                 <div class="ml-4 flex items-center md:ml-6">
-                    <a href="{{route('login')}}" class="text-gray-600 hover:bg-gray-100 font-medium rounded-md text-sm px-3 py-2">S'inscrire</a>
-                    <a href="{{route('register')}}" class="ml-3 text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-md text-sm px-3 py-2">Se connecter</a>
+                    <a href="{{route('login')}}" class="text-gray-600 hover:bg-gray-100 font-medium rounded-md text-sm px-3 py-2">{{ __('nav.login') }}</a>
+                    <a href="{{route('register')}}" class="ml-3 text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-md text-sm px-3 py-2">{{ __('nav.register') }}</a>
                 </div>
                 @endauth
             </div>

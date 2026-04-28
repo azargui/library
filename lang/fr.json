@@ -1,0 +1,21 @@
+{
+    "Dashboard": "Tableau de bord",
+    "You're logged in!": "Vous êtes connecté !",
+    "Profile": "Profil",
+    "Log Out": "Déconnexion",
+    "Email": "Email",
+    "Password": "Mot de passe",
+    "Remember me": "Se souvenir de moi",
+    "Forgot your password?": "Mot de passe oublié ?",
+    "Log in": "Se connecter",
+    "Name": "Nom",
+    "Confirm Password": "Confirmer le mot de passe",
+    "Already registered?": "Déjà inscrit ?",
+    "Register": "S'inscrire",
+    "Verify Email Address": "Vérifier l'adresse email",
+    "Reset Password": "Réinitialiser le mot de passe",
+    "Send Password Reset Link": "Envoyer le lien de réinitialisation",
+    "Confirm Password": "Confirmer le mot de passe",
+    "This is a secure area of the application. Please confirm your password before continuing.": "Zone sécurisée. Veuillez confirmer votre mot de passe avant de continuer.",
+    "Confirm": "Confirmer"
+}

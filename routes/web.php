@@ -8,6 +8,11 @@ Route::get('/', function () {
     return view('index');
 })->name('index');
 
+Route::get('/lang/{locale}',function($locale){
+    session()->put('locale', $locale);
+    return redirect()->back();
+})->name('switchLanguage');
+
 
 Route::get('/about', function () {
     return view('about');
@@ -30,5 +35,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
 
 require __DIR__.'/auth.php';

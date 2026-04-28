@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Acceuil')
+@section('title', __('books.index_title'))
 @section('content')
     <div class="py-24 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,18 +9,18 @@
                 </x-alerts.alert>
             @endif
             <div class="text-center mb-12">
-                <a href="{{ route('book.create') }}" class="text-blue-600 font-semibold">Create new livre</a>
+                <a href="{{ route('book.create') }}" class="text-blue-600 font-semibold">{{ __('books.create_new') }}</a>
 
                 <div class="mt-6 flex justify-center">
                     <div class="inline-flex rounded-xl bg-gray-100 p-1 shadow-sm border border-gray-200">
-                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg bg-white text-gray-900 shadow">Tous</a>
-                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg text-gray-700 hover:bg-white/70 hover:text-gray-900 transition">Récents</a>
-                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg text-gray-700 hover:bg-white/70 hover:text-gray-900 transition">Populaires</a>
-                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg text-gray-700 hover:bg-white/70 hover:text-gray-900 transition">Favoris</a>
+                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg bg-white text-gray-900 shadow">{{ __('books.filter_all') }}</a>
+                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg text-gray-700 hover:bg-white/70 hover:text-gray-900 transition">{{ __('books.filter_recent') }}</a>
+                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg text-gray-700 hover:bg-white/70 hover:text-gray-900 transition">{{ __('books.filter_popular') }}</a>
+                        <a href="#" class="px-4 py-2 text-sm font-semibold rounded-lg text-gray-700 hover:bg-white/70 hover:text-gray-900 transition">{{ __('books.filter_favorites') }}</a>
                     </div>
                 </div>
 
-                <h2 class="mt-6 text-3xl font-extrabold text-gray-900 sm:text4xl">Parcourir les livres</h2>
+                <h2 class="mt-6 text-3xl font-extrabold text-gray-900 sm:text4xl">{{ __('books.index_title') }}</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
@@ -44,7 +44,7 @@
                                 <!-- View -->
                                 <a href="{{ route('book.show', $book->id) }}"
                                     class="group/btn flex flex-col items-center gap-1 textgray-600 hover:text-blue-600 transition"
-                                    title="View Book">
+                                    title="{{ __('books.view') }}">
                                     <div class="p-3 rounded-full bg-blue-50 grouphover/btn:bg-blue-100 transition">
                                         <svg class="w-5 h-5" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24">
@@ -55,12 +55,12 @@
     0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                         </svg>
                                     </div>
-                                    <span class="text-xs font-medium">View</span>
+                                    <span class="text-xs font-medium">{{ __('books.view') }}</span>
                                 </a>
                                 <!-- Edit -->
                                 <a href="{{ route('book.edit', $book->id) }}"
                                     class="group/btn flex flex-col items-center gap-1 textgray-600 hover:text-amber-600 transition"
-                                    title="Edit Book">
+                                    title="{{ __('books.edit') }}">
                                     <div class="p-3 rounded-full bg-amber-50 grouphover/btn:bg-amber-100 transition">
                                         <svg class="w-5 h-5" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24">
@@ -69,7 +69,7 @@
     2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                         </svg>
                                     </div>
-                                    <span class="text-xs font-medium">Edit</span>
+                                    <span class="text-xs font-medium">{{ __('books.edit') }}</span>
                                 </a>
                                 <!-- Delete -->
                                 <form action="{{ route('book.destroy', $book->id) }}"
@@ -77,9 +77,9 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
-                                        onclick="return confirm('Are you sure you want todelete this book?')"
+                                        onclick="return confirm('{{ __('books.delete_confirm') }}')"
                                         class="group/btn flex flex-col items-center gap-1 text-gray-600 hover:text-red-600 transition"
-                                        title="Delete Book">
+                                        title="{{ __('books.delete') }}">
                                         <div class="p-3 rounded-full bg-red-50 grouphover/btn:bg-red-100 transition">
                                             <svg class="w-5 h-5" fill="none"
                                                 stroke="currentColor" viewBox="0 0 24 24">
@@ -89,7 +89,7 @@
                                                     />
                                             </svg>
                                         </div>
-                                        <span class="text-xs font-medium">Delete</span>
+                                        <span class="text-xs font-medium">{{ __('books.delete') }}</span>
                                     </button>
                                 </form>
                             </div>

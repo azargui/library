@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'edit ' . $book->id)
+@section('title', __('books.edit') . ' #' . $book->id)
 @section('content')
     <!-- Main Content -->
     <main class="py-12 bg-gray-50">
@@ -19,7 +19,7 @@
                 @method('PUT')
                     @csrf()
                     <p class="flex flex-col gap-1">
-                        <label class="text-sm font-medium text-gray-700">Designation</label>
+                        <label class="text-sm font-medium text-gray-700">{{ __('books.field_designation') }}</label>
                         <input type="text" value="{{ old('designation', $book->designation) }}" name="designation"
                             class="rounded-lg border border-gray-300 px-4 py-2
                                     focus:ring-2 focus:ring-blue-500 focus:outline-none">
@@ -30,48 +30,48 @@
                         </p>
                     @enderror
                     <p class="flex flex-col gap-1">
-                        <label class="text-sm font-medium text-gray-700">Type</label>
+                        <label class="text-sm font-medium text-gray-700">{{ __('books.field_type') }}</label>
                         <input type="text" value="{{ old('type', $book->type) }}" name="type"
                             class="rounded-lg border border-gray-300 px-4 py-2
                                     focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </p>
 
                     <p class="flex flex-col gap-1">
-                        <label class="text-sm font-medium text-gray-700">Auteur</label>
+                        <label class="text-sm font-medium text-gray-700">{{ __('books.field_author') }}</label>
                         <input type="text" value="{{ old('auteur',$book->auteur) }}" name="auteur"
                             class="rounded-lg border border-gray-300 px-4 py-2
                                     focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </p>
 
                     <p class="flex flex-col gap-1">
-                        <label class="text-sm font-medium text-gray-700">Editeur</label>
+                        <label class="text-sm font-medium text-gray-700">{{ __('books.field_publisher') }}</label>
                         <input type="text" value="{{ old('editeur', $book->editeur) }}" name="editeur"
                             class="rounded-lg border border-gray-300 px-4 py-2
                                     focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </p>
 
                     <p class="flex flex-col gap-1">
-                        <label class="text-sm font-medium text-gray-700">Categorie</label>
+                        <label class="text-sm font-medium text-gray-700">{{ __('books.field_category') }}</label>
                         <input type="text" value="{{ old('categorie',$book->categorie) }}" name="categorie"
                             class="rounded-lg border border-gray-300 px-4 py-2
                                     focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </p>
 
                     <p class="flex flex-col gap-1">
-                        <label class="text-sm font-medium text-gray-700">Prix</label>
+                        <label class="text-sm font-medium text-gray-700">{{ __('books.field_price') }}</label>
                         <input type="text" value="{{ old('prix',$book->prix) }}" name="prix"
                             class="rounded-lg border border-gray-300 px-4 py-2
                                     focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </p>
 
                     <p class="flex flex-col gap-1">
-                        <label class="text-sm font-medium text-gray-700">Description</label>
+                        <label class="text-sm font-medium text-gray-700">{{ __('books.field_description') }}</label>
                         <input type="text" value="{{ old('description', $book->description) }}" name="description"
                             class="rounded-lg border border-gray-300 px-4 py-2
                                     focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </p>
                     <p class="text-center flex flex-col items-center w-max">
-                        <label for="cover" class="border rounded p-2 cursor-pointer">change photo</label>
+                        <label for="cover" class="border rounded p-2 cursor-pointer">{{ __('books.change_photo') }}</label>
                         <img id="preview" alt="cover" src="{{ asset('storage/covers/' . $book->cover) }}" class="block mb-4 mt-4 w-32 h-auto rounded-md shadow-lg">
                         <input type="file" id="cover" style="display: none" name="cover">
                         <script>
@@ -86,7 +86,7 @@
                     <button type="submit"
                             class="w-full bg-blue-600 text-white font-semibold py-2
                                 rounded-lg hover:bg-blue-700 transition duration-300">
-                        Update
+                        {{ __('books.update_btn') }}
                     </button>
 
                 </form>
@@ -95,4 +95,3 @@
         </div>
     </main>
 @endsection
-
