@@ -54,6 +54,16 @@
                                 {{ __('books.buy_btn') }}
                             </a>
                         </div>
+                        @auth
+                            <div class="mt-2">
+                                <form action="{{ route('book.sendBookViaEmail', [$book->id]) }}" method="post">
+                                    @csrf
+                                    <button class="w-full flex items-center justify-center px-6 py-3 border text-base font-medium rounded-md text-blue">
+                                        {{ __('books.send_via_email_btn') }}
+                                    </button>
+                                </form>
+                            </div>
+                        @endauth
                     </div>
                 </aside>
 

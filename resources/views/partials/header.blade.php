@@ -17,8 +17,8 @@
                 </div>
             </div>
             <div>
-                <a href="{{ route('switchLanguage', 'en') }}">{{ __('nav.english') }}</a>
-                <a href="{{ route('switchLanguage', 'fr') }}">{{ __('nav.french') }}</a>
+                <a href="{{ route('switchLanguage', 'en') }}" style="font-size:14px;font-weight:500;">{{ __('nav.english') }}</a>
+                <a href="{{ route('switchLanguage', 'fr') }}" style="font-size:14px;font-weight:500;">{{ __('nav.french') }}</a>
             </div>
             <div class="hidden md:block">
                 @auth

@@ -31,4 +31,5 @@ return [
     'overview_price'  => 'Price:',
     'overview_description' => 'Description',
     'buy_btn'         => 'Buy',
+    'send_via_email_btn'=> "send via email"
 ];
