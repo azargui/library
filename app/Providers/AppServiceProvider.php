@@ -6,19 +6,11 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
+    public function register(): void {}
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        // Events are registered via automatic discovery (app/Listeners).
+        // Laravel 12 scans Listeners by default — no manual Event::listen() needed.
     }
 }
