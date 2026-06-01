@@ -31,5 +31,22 @@ return [
     'overview_price'  => 'Price:',
     'overview_description' => 'Description',
     'buy_btn'         => 'Buy',
-    'send_via_email_btn'=> "send via email"
+    'send_via_email_btn' => 'Send via email',
+
+    // Livewire search page
+    'search_title'       => 'Search Books',
+    'search_filter'      => 'Filter Books',
+    'search_sort_by'     => 'Sort by:',
+    'search_found'       => 'books found',
+    'sort_none'          => 'None',
+    'sort_date'          => 'Date',
+    'sort_price'         => 'Price',
+    'sort_title'         => 'Title',
+    'sort_author'        => 'Author',
+    'filter_categories'  => 'Categories',
+    'filter_all_cats'    => 'All',
+    'filter_type'        => 'Type',
+    'filter_all_types'   => 'All types',
+    'filter_tags'        => 'Tags',
+    'details_link'       => 'Details',
 ];

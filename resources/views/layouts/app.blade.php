@@ -24,5 +24,6 @@
             @include('partials.footer')
 
         </div>
+        @livewireScripts
     </body>
 </html>

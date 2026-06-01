@@ -25,7 +25,7 @@ Route::get('/contact', function () {
 
 Route::Resource('/book', BookController::class);
 
-Route::get('/search', [BookController::class, 'search'])->name('book.search');
+Route::get('/search', \App\Livewire\Search::class)->name('book.search');
 
 
 Route::get('/dashboard', function () {
