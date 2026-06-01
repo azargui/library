@@ -1,0 +1,25 @@
+POST http://127.0.0.1:8000/api/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "tusy@mailinator.com",
+    "password": "tusy@mailinator.com"
+}
+
+###
+GET http://127.0.0.1:8000/api/books HTTP/1.1
+Authorization: Bearer 1|0q8nidMFeUcH3Rz081kflgCbefYyCOKTxF06zIe3cf69b83e
+
+###
+POST http://127.0.0.1:8000/api/books HTTP/1.1
+Authorization: Bearer 1|0q8nidMFeUcH3Rz081kflgCbefYyCOKTxF06zIe3cf69b83e
+Content-Type: application/json
+
+{
+    "designation": "Added by api",
+    "langue": "Anglais",
+    "editeur": "Harber, Willms and Schamberger",
+    "prix": 830.44,
+    "type": "Image",
+    "auteur": "Greyson Swift"
+  }

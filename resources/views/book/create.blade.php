@@ -8,7 +8,19 @@
             <div>
                 <form action="{{ route('book.store')}}" method="post" enctype="multipart/form-data"
                     class="max-w-2xl mx-auto bg-white shadow-lg rounded-2xl p-6 space-y-5">
-                    @csrf()
+                    @csrf
+
+                    @if ($errors->any())
+                        <div class="rounded-lg bg-red-50 border border-red-300 p-4">
+                            <p class="text-sm font-semibold text-red-700 mb-1">Please fix the following errors:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                @foreach ($errors->all() as $error)
+                                    <li class="text-sm text-red-600">{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <p class="flex flex-col gap-1">
                         <label class="text-sm font-medium text-gray-700">{{ __('books.field_designation') }}</label>
                         <input type="text" value="{{ old('designation') }}" name="designation"

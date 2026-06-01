@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Events\BookActivityEvent;
 use App\Models\Book;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Log;
 
 class BookController extends Controller
 {
@@ -59,8 +60,8 @@ class BookController extends Controller
         }
 
         $book->save();
-        Log::info('book created with id '.$book->id. '. for ip '.$request->ip().'.');
-        return redirect('book')->with('success', 'created item successfuly');
+        event(new BookActivityEvent($book, 'created', 'web'));
+        return redirect('book')->with('success', 'Book created successfully.');
     }
 
     /**
@@ -117,8 +118,8 @@ class BookController extends Controller
         $bookUpdated = $book->update($validatedData);
 
         if ($bookUpdated) {
-            Log::info('book updated with id '.$book->id. '. for ip '.$request->ip().'.');
-            return redirect('book/'.$book->id)->with('success', 'updated item successfuly');
+            event(new BookActivityEvent($book, 'updated', 'web'));
+            return redirect('book/'.$book->id)->with('success', 'Book updated successfully.');
         }
         Log::error('book not updated with id '.$book->id. '. for ip '.$request->ip().'.');
         return redirect( url()->previous())->withInput()->with('error', 'book not updated');
@@ -135,24 +136,24 @@ class BookController extends Controller
             Storage::disk('public')->delete('covers/' . $oldCover);
         }
 
+        event(new BookActivityEvent($book, 'deleted', 'web'));
         $book->delete();
-        Log::info('book deleted with id '.$book->id.'.');
-        return redirect('book')->with('success', 'Deleted item succussfuly');
+        return redirect('book')->with('success', 'Book deleted successfully.');
     }
     function search(Request $request){
         $categories = \App\Models\Categorie::all();
         $types = \App\Models\Type::all();
         $tags = \App\Models\tag::all();
 
-        $allowdSorts = ['prix', 'create_at', 'designation'];
+        $allowdSorts = ['prix', 'created_at', 'designation'];
         $sortBy = $request->get('sort_by', 'created_at');
         if (!in_array($sortBy,$allowdSorts)){
             $sortBy = 'created_at';
         }
 
-        $books = Book::orderBy($sortBy)->paginate(10);
+        $books = Book::orderBy($sortBy, $sortBy == 'created_at' ? 'desc' : 'asc')->paginate(10);
 
-        return view('book.search_', compact(['books', 'categories', 'types', 'tags']));
+        return view('livewire.search', compact(['books', 'categories', 'types', 'tags']));
     }
 }
 
