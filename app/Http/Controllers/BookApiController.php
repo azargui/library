@@ -7,6 +7,7 @@ use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class BookApiController extends Controller
 {
@@ -69,21 +70,16 @@ class BookApiController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Book $book)
     {
-        $book = Book::find($id);
-        if (!$book) {
-            return response()->json(['message' => 'Book not found'], 404);
-        }
-
         $request->validate([
-            'designation' => 'required|string|max:255',
-            'auteur' => 'required|string|max:255',
-            'editeur' => 'required|string|max:255',
-            'prix' => 'required|numeric|min:0',
-            'type'=>'required|string|max:255',
-            'description'=>'nullable|string',
-            'cover'=>'nullable|image|mimes:jpeg,jpg,png,gif'
+            'designation' => ['required', 'string', 'max:255', Rule::unique('books', 'designation')->ignore($book->id)],
+            'auteur'      => 'required|string|max:255',
+            'editeur'     => 'required|string|max:255',
+            'prix'        => 'required|numeric|min:0',
+            'type'        => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'cover'       => 'nullable|image|mimes:jpeg,jpg,png,gif',
         ]);
 
         $book->designation = $request->input('designation');
