@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class CategoriesTableSeeder extends Seeder
@@ -12,6 +11,11 @@ class CategoriesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Categorie::factory(4)->create();
+        // Values match the 'categorie' column used in BookFactory
+        $categories = ['Classique', 'Science Fiction', 'Fantastique', 'Horreur', 'Romance', 'Mystere', 'Nouveau'];
+
+        foreach ($categories as $name) {
+            \App\Models\Categorie::firstOrCreate(['name' => $name]);
+        }
     }
 }

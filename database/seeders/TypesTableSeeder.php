@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class TypesTableSeeder extends Seeder
@@ -12,6 +11,11 @@ class TypesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Type::factory(4)->create();
+        // Values match the 'type' column used in BookFactory
+        $types = ['Texte', 'Image', 'Audio', 'Video'];
+
+        foreach ($types as $name) {
+            \App\Models\Type::firstOrCreate(['name' => $name]);
+        }
     }
 }
