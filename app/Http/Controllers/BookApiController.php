@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\BookActivityEvent;
 use App\Models\Book;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -33,37 +33,36 @@ class BookApiController extends Controller
             'description'=>'nullable|string',
             'cover'=>'nullable|image|mimes:jpeg,jpg,png,gif'
         ]);
-
+        
         $book = new Book;
         $book->designation = $request->input('designation');
-        $book->auteur = $request->input('auteur');
-        $book->editeur = $request->input('editeur');
-        $book->categorie = $request->input('categorie');
-        $book->prix = $request->input('prix');
-        $book->type = $request->input('type');
-        $book->description = $request->input('description');
+        $book->auteur      = $request->input('auteur');
+        $book->editeur     = $request->input('editeur');
+        $book->categorie   = $request->input('categorie', 'Nouveau');
+        $book->prix        = $request->input('prix');
+        $book->type        = $request->input('type');
+        $book->description = $request->input('description', '');
+        $book->langue      = $request->input('langue', 'Francais');
 
-        if ($request->hasFile('cover')){
-            $fileName = time().'_'.Str::random(length: 16).'.'.$request->file('cover')->extension();
-            $request->file('cover')->storeAs('covers', $fileName,'public');
+        if ($request->hasFile('cover')) {
+            $fileName = time().'_'.Str::random(16).'.'.$request->file('cover')->extension();
+            $request->file('cover')->storeAs('covers', $fileName, 'public');
             $book->cover = $fileName;
-            //$book->path = $filePath;
         }
         $book->save();
-        Log::info('book created with id '.$book->id. '. for ip '.$request->ip().' by API.');
+        event(new BookActivityEvent($book, 'created', 'api'));
         return response()->json($book);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Request $request, string $id)
+    public function show(string $id)
     {
         $book = Book::find($id);
         if (!$book) {
             return response()->json(['message' => 'Book not found'], 404);
         }
-        Log::info('book retrieved with id '.$book->id. '. for ip '.$request->ip().' by API.');
         return response()->json($book);
     }
 
@@ -88,12 +87,13 @@ class BookApiController extends Controller
         ]);
 
         $book->designation = $request->input('designation');
-        $book->auteur = $request->input('auteur');
-        $book->editeur = $request->input('editeur');
-        $book->categorie = $request->input('categorie');
-        $book->prix = $request->input('prix');
-        $book->type = $request->input('type');
-        $book->description = $request->input('description');
+        $book->auteur      = $request->input('auteur');
+        $book->editeur     = $request->input('editeur');
+        $book->prix        = $request->input('prix');
+        $book->type        = $request->input('type');
+        if ($request->has('categorie'))   $book->categorie   = $request->input('categorie');
+        if ($request->has('description')) $book->description = $request->input('description');
+        if ($request->has('langue'))      $book->langue      = $request->input('langue');
 
         if ($request->hasFile('cover')){
             if ($book->cover) {
@@ -105,7 +105,7 @@ class BookApiController extends Controller
             $book->cover = $fileName;
         }
         $book->save();
-        Log::info('Book updated with id '.$book->id. '. for ip '.$request->ip().' by API.');
+        event(new BookActivityEvent($book, 'updated', 'api'));
         return response()->json($book);
     }
 
@@ -123,8 +123,8 @@ class BookApiController extends Controller
             Storage::disk('public')->delete('covers/' . $book->cover);
         }
 
+        event(new BookActivityEvent($book, 'deleted', 'api'));
         $book->delete();
-        Log::info('book deleted with id '.$book->id.'. by API.');
         return response()->json(['message' => 'Book deleted successfully']);
     }
 }
