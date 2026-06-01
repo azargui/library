@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            //BooksTableSeeder::class,
+            BooksTableSeeder::class,
             CategoriesTableSeeder::class,
             TagsTableSeeder::class,
             TypesTableSeeder::class
